@@ -572,7 +572,7 @@ if not args.no_clone:
 
 		init_repo_options = ["--module-subset=" + ",".join(qt_modules), "--no-update"]
 		if sys.platform == 'win32':
-			run_checked(["perl", qt_source_path / "init-repository.pl"] + init_repo_options + mirror, "Failed to initialize submodules", cwd=qt_source_path)
+			run_checked([qt_source_path / "init-repository.bat"] + init_repo_options + mirror, "Failed to initialize submodules", cwd=qt_source_path)
 		else:
 			run_checked([qt_source_path / "init-repository"] + init_repo_options + mirror, "Failed to initialize submodules", cwd=qt_source_path)
 
