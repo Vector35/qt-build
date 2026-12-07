@@ -565,10 +565,11 @@ if not args.no_clone:
 	else:
 		print("\nCloning Qt...")
 		if args.mirror:
-			run_checked(["git", "clone", f"{args.mirror}qt5.git", qt_source_path], "Failed to clone Qt git repository")
+			run_checked(["git", "clone", "--depth=1", "-b", qt_version,
+				f"{args.mirror}qt5.git", qt_source_path], "Failed to clone Qt git repository")
 		else:
-			run_checked(["git", "clone", QT_REPO_URL, qt_source_path], "Failed to clone Qt git repository")
-		run_checked(["git", "checkout", qt_version], "Failed to check out branch/tag '{}'".format(qt_version), cwd=qt_source_path)
+			run_checked(["git", "clone", "--depth=1", "-b", qt_version,
+				QT_REPO_URL, qt_source_path], "Failed to clone Qt git repository")
 
 		init_repo_options = ["--module-subset=" + ",".join(qt_modules), "--no-update"]
 		if sys.platform == 'win32':
@@ -578,7 +579,7 @@ if not args.no_clone:
 
 		# Check out submodules, but don't check out recursively until we've had a chance to patch
 		# module paths
-		run_checked(["git", "submodule", "update", "--init"] + qt_modules, "Failed to check out submodules", cwd=qt_source_path)
+		run_checked(["git", "submodule", "update", "--init", "--depth=1"] + qt_modules, "Failed to check out submodules", cwd=qt_source_path)
 
 		if args.mirror:
 			# Fix qttools .gitmodules to use mirror
@@ -599,7 +600,7 @@ if not args.no_clone:
 			)
 
 		# Check out all submodules
-		run_checked(["git", "submodule", "update", "--init", "--recursive"] + qt_modules, "Failed to check out submodules", cwd=qt_source_path)
+		run_checked(["git", "submodule", "update", "--init", "--recursive", "--depth=1"] + qt_modules, "Failed to check out submodules", cwd=qt_source_path)
 
 		step("apply patches")
 		for patch in qt_patches:
@@ -613,10 +614,11 @@ if not args.no_clone:
 	if sys.platform == 'linux':
 		print("Cloning libicu")
 		if args.mirror:
-			run_checked(["git", "clone", f"{args.mirror}icu.git", qt_source_path / "icu"], "Failed to clone Qt git repository")
+			run_checked(["git", "clone", "--depth=1", "-b", icu_version,
+				f"{args.mirror}icu.git", qt_source_path / "icu"], "Failed to clone ICU git repository")
 		else:
-			run_checked(["git", "clone", ICU_REPO_URL, qt_source_path / "icu"], "Failed to clone Qt git repository")
-		run_checked(["git", "checkout", icu_version], "Failed to check out branch '{}'".format(icu_version), cwd=qt_source_path / "icu")
+			run_checked(["git", "clone", "--depth=1", "-b", icu_version,
+				ICU_REPO_URL, qt_source_path / "icu"], "Failed to clone ICU git repository")
 
 	if args.pyside:
 		if args.pyside_source:
@@ -625,10 +627,10 @@ if not args.no_clone:
 		else:
 			print("\nCloning pyside-setup...")
 			if args.mirror:
-				run_checked(["git", "clone", "-b", qt_version, "--depth", "1",
+				run_checked(["git", "clone", "--depth=1", "-b", qt_version,
 					f"{args.mirror}pyside-setup", pyside_source_path], "Failed to clone PySide git repository")
 			else:
-				run_checked(["git", "clone", "-b", qt_version, "--depth", "1",
+				run_checked(["git", "clone", "--depth=1", "-b", qt_version,
 					PYSIDE_REPO_URL, pyside_source_path], "Failed to clone PySide git repository")
 
 			step("apply patches")
