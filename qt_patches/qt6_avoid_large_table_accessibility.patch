@@ -1,8 +1,8 @@
 diff --git a/qtbase/src/widgets/accessible/qaccessiblewidgetfactory.cpp b/qtbase/src/widgets/accessible/qaccessiblewidgetfactory.cpp
-index 7d9bf9bc241..ef3a21a114d 100644
+index 904a2fe6be1..c91e1c63096 100644
 --- a/qtbase/src/widgets/accessible/qaccessiblewidgetfactory.cpp
 +++ b/qtbase/src/widgets/accessible/qaccessiblewidgetfactory.cpp
-@@ -114,15 +114,15 @@ QAccessibleInterface *qAccessibleFactory(const QString &classname, QObject *obje
+@@ -116,15 +116,15 @@ QAccessibleInterface *qAccessibleFactory(const QString &classname, QObject *obje
      } else if (classname == "QMenu"_L1) {
          iface = new QAccessibleMenu(widget);
  #endif
@@ -22,10 +22,10 @@ index 7d9bf9bc241..ef3a21a114d 100644
          iface = new QAccessibleTable(widget);
  #endif // QT_CONFIG(itemviews)
 diff --git a/qtbase/src/widgets/itemviews/qabstractitemview.cpp b/qtbase/src/widgets/itemviews/qabstractitemview.cpp
-index c04a699a56c..16b6f0bef60 100644
+index ca0411c51d3..534f9560b07 100644
 --- a/qtbase/src/widgets/itemviews/qabstractitemview.cpp
 +++ b/qtbase/src/widgets/itemviews/qabstractitemview.cpp
-@@ -30,7 +30,7 @@
+@@ -31,7 +31,7 @@
  #include <private/qapplication_p.h>
  #include <private/qguiapplication_p.h>
  #include <private/qscrollbar_p.h>
@@ -34,7 +34,7 @@ index c04a699a56c..16b6f0bef60 100644
  #include <qaccessible.h>
  #endif
  #if QT_CONFIG(gestures) && QT_CONFIG(scroller)
-@@ -172,7 +172,7 @@ void QAbstractItemViewPrivate::checkMouseMove(const QPersistentModelIndex &index
+@@ -173,7 +173,7 @@ void QAbstractItemViewPrivate::checkMouseMove(const QPersistentModelIndex &index
      }
  }
 
@@ -43,7 +43,7 @@ index c04a699a56c..16b6f0bef60 100644
  void QAbstractItemViewPrivate::updateItemAccessibility(const QModelIndex &index,
                                                         const QList<int> &roles)
  {
-@@ -1131,7 +1131,7 @@ void QAbstractItemView::reset()
+@@ -1184,7 +1184,7 @@ void QAbstractItemView::reset()
      setRootIndex(QModelIndex());
      if (d->selectionModel)
          d->selectionModel->reset();
@@ -52,7 +52,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(this, QAccessibleTableModelChangeEvent::ModelReset);
          QAccessible::updateAccessibility(&accessibleEvent);
-@@ -1153,7 +1153,7 @@ void QAbstractItemView::setRootIndex(const QModelIndex &index)
+@@ -1206,7 +1206,7 @@ void QAbstractItemView::setRootIndex(const QModelIndex &index)
          return;
      }
      d->root = index;
@@ -61,7 +61,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(this, QAccessibleTableModelChangeEvent::ModelReset);
          QAccessible::updateAccessibility(&accessibleEvent);
-@@ -3415,7 +3415,7 @@ void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const QModelInde
+@@ -3470,7 +3470,7 @@ void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const QModelInde
          }
      }
  
@@ -70,7 +70,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(this, QAccessibleTableModelChangeEvent::DataChanged);
          accessibleEvent.setFirstRow(topLeft.row());
-@@ -3543,7 +3543,7 @@ void QAbstractItemViewPrivate::rowsRemoved(const QModelIndex &index, int star
+@@ -3613,7 +3613,7 @@ void QAbstractItemViewPrivate::rowsRemoved(const QModelIndex &index, int start,
      if (q->isVisible())
          q->updateEditorGeometries();
      q->setState(QAbstractItemView::NoState);
@@ -79,7 +79,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(q, QAccessibleTableModelChangeEvent::RowsRemoved);
          accessibleEvent.setFirstRow(start);
-@@ -3634,7 +3634,7 @@ void QAbstractItemViewPrivate::columnsRemoved(const QModelIndex &index, int s
+@@ -3704,7 +3704,7 @@ void QAbstractItemViewPrivate::columnsRemoved(const QModelIndex &index, int star
      if (q->isVisible())
          q->updateEditorGeometries();
      q->setState(QAbstractItemView::NoState);
@@ -88,7 +88,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(q, QAccessibleTableModelChangeEvent::ColumnsRemoved);
          accessibleEvent.setFirstColumn(start);
-@@ -3657,7 +3657,7 @@ void QAbstractItemViewPrivate::rowsInserted(const QModelIndex &index, int sta
+@@ -3727,7 +3727,7 @@ void QAbstractItemViewPrivate::rowsInserted(const QModelIndex &index, int start,
      Q_UNUSED(start);
      Q_UNUSED(end);
  
@@ -97,7 +97,7 @@ index c04a699a56c..16b6f0bef60 100644
      Q_Q(QAbstractItemView);
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(q, QAccessibleTableModelChangeEvent::RowsInserted);
-@@ -3683,7 +3683,7 @@ void QAbstractItemViewPrivate::columnsInserted(const QModelIndex &index, int
+@@ -3753,7 +3753,7 @@ void QAbstractItemViewPrivate::columnsInserted(const QModelIndex &index, int sta
      Q_Q(QAbstractItemView);
      if (q->isVisible())
          q->updateEditorGeometries();
@@ -106,7 +106,7 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(q, QAccessibleTableModelChangeEvent::ColumnsInserted);
          accessibleEvent.setFirstColumn(start);
-@@ -3711,7 +3711,7 @@ void QAbstractItemViewPrivate::modelDestroyed()
+@@ -3781,7 +3781,7 @@ void QAbstractItemViewPrivate::modelDestroyed()
  void QAbstractItemViewPrivate::layoutChanged()
  {
      doDelayedItemsLayout();
@@ -116,10 +116,10 @@ index c04a699a56c..16b6f0bef60 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent accessibleEvent(q, QAccessibleTableModelChangeEvent::ModelReset);
 diff --git a/qtbase/src/widgets/itemviews/qlistview.cpp b/qtbase/src/widgets/itemviews/qlistview.cpp
-index a4cb4c76fbc..2b966578c45 100644
+index 0fea1dadacd..7a3628f71df 100644
 --- a/qtbase/src/widgets/itemviews/qlistview.cpp
 +++ b/qtbase/src/widgets/itemviews/qlistview.cpp
-@@ -5,7 +5,7 @@
+@@ -6,7 +6,7 @@
  #include "qlistview.h"
  
  #include <qabstractitemdelegate.h>
@@ -128,7 +128,7 @@ index a4cb4c76fbc..2b966578c45 100644
  #include <qaccessible.h>
  #endif
  #include <qapplication.h>
-@@ -1622,7 +1622,7 @@ void QListView::setModelColumn(int column)
+@@ -1596,7 +1596,7 @@ void QListView::setModelColumn(int column)
          return;
      d->column = column;
      d->doDelayedItemsLayout();
@@ -137,16 +137,19 @@ index a4cb4c76fbc..2b966578c45 100644
      if (QAccessible::isActive()) {
          QAccessibleTableModelChangeEvent event(this, QAccessibleTableModelChangeEvent::ModelReset);
          QAccessible::updateAccessibility(&event);
-@@ -3406,7 +3406,7 @@ void QIconModeViewBase::updateContentsSize()
+@@ -3385,9 +3385,9 @@ void QIconModeViewBase::updateContentsSize()
+ */
  void QListView::currentChanged(const QModelIndex &current, const QModelIndex &previous)
  {
+-    Q_D(const QListView);
      QAbstractItemView::currentChanged(current, previous);
 -#if QT_CONFIG(accessibility)
 +#if QT_CONFIG(accessibility) && !defined(Q_OS_MACOS)
++    Q_D(const QListView);
      if (QAccessible::isActive()) {
          if (current.isValid() && hasFocus()) {
-             int entry = visualIndex(current);
-@@ -3424,7 +3424,7 @@ void QListView::currentChanged(const QModelIndex &current, const QModelIndex &pr
+             int entry = d->accessibleChildIndex(current);
+@@ -3405,7 +3405,7 @@ void QListView::currentChanged(const QModelIndex &current, const QModelIndex &pr
  void QListView::selectionChanged(const QItemSelection &selected,
                                   const QItemSelection &deselected)
  {
@@ -156,10 +159,10 @@ index a4cb4c76fbc..2b966578c45 100644
      if (QAccessible::isActive()) {
          // ### does not work properly for selection ranges.
 diff --git a/qtbase/src/widgets/itemviews/qtableview.cpp b/qtbase/src/widgets/itemviews/qtableview.cpp
-index 9d6499de5b9..d4c4da32ab4 100644
+index 1d795d5a4fd..8305d85dd62 100644
 --- a/qtbase/src/widgets/itemviews/qtableview.cpp
 +++ b/qtbase/src/widgets/itemviews/qtableview.cpp
-@@ -19,7 +19,7 @@
+@@ -20,7 +20,7 @@
  #include <private/qtableview_p.h>
  #include <private/qheaderview_p.h>
  #include <private/qscrollbar_p.h>
@@ -168,7 +171,7 @@ index 9d6499de5b9..d4c4da32ab4 100644
  #include <qaccessible.h>
  #endif
  
-@@ -3476,7 +3476,7 @@ void QTableViewPrivate::selectColumn(int column, bool anchor)
+@@ -3583,7 +3583,7 @@ void QTableViewPrivate::selectColumn(int column, bool anchor)
   */
  void QTableView::currentChanged(const QModelIndex &current, const QModelIndex &previous)
  {
@@ -177,7 +180,7 @@ index 9d6499de5b9..d4c4da32ab4 100644
      if (QAccessible::isActive()) {
          if (current.isValid() && hasFocus()) {
              Q_D(QTableView);
-@@ -3498,7 +3498,7 @@ void QTableView::selectionChanged(const QItemSelection &selected,
+@@ -3605,7 +3605,7 @@ void QTableView::selectionChanged(const QItemSelection &selected,
  {
      Q_D(QTableView);
      Q_UNUSED(d);
@@ -187,10 +190,10 @@ index 9d6499de5b9..d4c4da32ab4 100644
          // ### does not work properly for selection ranges.
          QModelIndex sel = selected.indexes().value(0);
 diff --git a/qtbase/src/widgets/itemviews/qtreeview.cpp b/qtbase/src/widgets/itemviews/qtreeview.cpp
-index 744f29ca17..b638c7292d 100644
+index 4a008b1dbb6..70816a7f9bf 100644
 --- a/qtbase/src/widgets/itemviews/qtreeview.cpp
 +++ b/qtbase/src/widgets/itemviews/qtreeview.cpp
-@@ -15,7 +15,7 @@
+@@ -17,7 +17,7 @@
  #include <qdebug.h>
  #include <QMetaMethod>
  #include <private/qscrollbar_p.h>
@@ -199,7 +202,7 @@ index 744f29ca17..b638c7292d 100644
  #include <qaccessible.h>
  #endif
  
-@@ -3356,7 +3356,7 @@ void QTreeViewPrivate::columnsRemoved(const QModelIndex &parent, int start, int
+@@ -3394,7 +3394,7 @@ void QTreeViewPrivate::columnsRemoved(const QModelIndex &parent, int start, int
  
  void QTreeViewPrivate::updateAccessibility()
  {
@@ -208,7 +211,7 @@ index 744f29ca17..b638c7292d 100644
      Q_Q(QTreeView);
      if (pendingAccessibilityUpdate) {
          pendingAccessibilityUpdate = false;
-@@ -3389,7 +3389,7 @@ void QTreeViewPrivate::layout(int i, bool recursiveExpanding, bool afterIsUninit
+@@ -3427,7 +3427,7 @@ void QTreeViewPrivate::layout(int i, ExpandItems recursiveExpanding, InitializeN
          return;
      }
  
@@ -217,18 +220,16 @@ index 744f29ca17..b638c7292d 100644
      // QAccessibleTree's rowCount implementation uses viewItems.size(), so
      // we need to invalidate any cached accessibility data structures if
      // that value changes during the run of this function.
-@@ -4069,8 +4069,8 @@ void QTreeView::currentChanged(const QModelIndex &current, const QModelIndex &pr
+@@ -4128,7 +4128,7 @@ void QTreeView::currentChanged(const QModelIndex &current, const QModelIndex &pr
          if (current.isValid())
              viewport()->update(d->visualRect(current, QTreeViewPrivate::FullRow));
      }
 -#if QT_CONFIG(accessibility)
--    if (QAccessible::isActive() && current.isValid() && hasFocus()) {
 +#if QT_CONFIG(accessibility) && !defined(Q_OS_MACOS)
-+    if (QAccessible::isActive() && current.isValid()) {
+     if (QAccessible::isActive() && current.isValid() && hasFocus()) {
          Q_D(QTreeView);
  
-         QAccessibleEvent event(this, QAccessible::Focus);
-@@ -4087,7 +4087,7 @@ void QTreeView::selectionChanged(const QItemSelection &selected,
+@@ -4149,7 +4149,7 @@ void QTreeView::selectionChanged(const QItemSelection &selected,
                                   const QItemSelection &deselected)
  {
      QAbstractItemView::selectionChanged(selected, deselected);

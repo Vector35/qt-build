@@ -1,8 +1,8 @@
 diff --git a/qtbase/src/widgets/widgets/qcombobox.cpp b/qtbase/src/widgets/widgets/qcombobox.cpp
-index 9f6a6bb545..8c6703db46 100644
+index ab8c5471954..424e66d370a 100644
 --- a/qtbase/src/widgets/widgets/qcombobox.cpp
 +++ b/qtbase/src/widgets/widgets/qcombobox.cpp
-@@ -2178,12 +2178,6 @@ void QComboBoxPrivate::setCurrentIndex(const QModelIndex &mi)
+@@ -2463,12 +2463,6 @@ void QComboBoxPrivate::setCurrentIndex(const QModelIndex &mi)
          indexBeforeChange = -1;
  
      if (indexChanged || modelResetToEmpty) {
@@ -15,9 +15,9 @@ index 9f6a6bb545..8c6703db46 100644
          q->update();
          emitCurrentIndexChanged(currentIndex);
      }
-@@ -2617,6 +2611,11 @@ void QComboBox::showPopup()
+@@ -2905,6 +2899,11 @@ void QComboBox::showPopup()
          return;
- #endif // Q_OS_MAC
+ #endif // Q_OS_MACOS
  
 +    // set current item and select it
 +    QItemSelectionModel::SelectionFlags selectionMode = QItemSelectionModel::ClearAndSelect;
@@ -28,10 +28,10 @@ index 9f6a6bb545..8c6703db46 100644
      QRect listRect(style->subControlRect(QStyle::CC_ComboBox, &opt,
                                           QStyle::SC_ComboBoxListBoxPopup, this));
 diff --git a/qtbase/tests/auto/other/qaccessibility/tst_qaccessibility.cpp b/qtbase/tests/auto/other/qaccessibility/tst_qaccessibility.cpp
-index 455ccf3c35..5d8fff15eb 100644
+index 0fab94dc3e9..87f093736d5 100644
 --- a/qtbase/tests/auto/other/qaccessibility/tst_qaccessibility.cpp
 +++ b/qtbase/tests/auto/other/qaccessibility/tst_qaccessibility.cpp
-@@ -3711,8 +3711,6 @@ void tst_QAccessibility::comboBoxTest()
+@@ -4031,8 +4031,6 @@ void tst_QAccessibility::comboBoxTest()
      QCOMPARE(iface->text(QAccessible::Name), QLatin1String("one"));
  #endif
      QCOMPARE(iface->text(QAccessible::Value), QLatin1String("one"));
@@ -40,7 +40,7 @@ index 455ccf3c35..5d8fff15eb 100644
      combo.setCurrentIndex(2);
  #ifdef Q_OS_UNIX
      QCOMPARE(iface->text(QAccessible::Name), QLatin1String("three"));
-@@ -3723,13 +3721,7 @@ void tst_QAccessibility::comboBoxTest()
+@@ -4043,13 +4041,7 @@ void tst_QAccessibility::comboBoxTest()
      QCOMPARE(listIface->role(), QAccessible::List);
      QCOMPARE(listIface->childCount(), 3);
  

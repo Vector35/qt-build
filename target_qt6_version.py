@@ -1,4 +1,4 @@
-qt_version = "6.11.1"
+qt_version = "6.12.1"
 llvm_version = "22.1.8"
 icu_version = "release-68-2"
 msvc_build = "14.34"

@@ -1,0 +1,15 @@
+diff --git a/qttools/cmake/FindWrapLibClang.cmake b/qttools/cmake/FindWrapLibClang.cmake
+--- a/qttools/cmake/FindWrapLibClang.cmake
++++ b/qttools/cmake/FindWrapLibClang.cmake
+@@ -163,8 +163,9 @@ else()
+ 
+     unset(__qt_wraplibclang_workaround_hint)
+ 
+-    # Now, we're pretty certain that we can find the 'Clang' package without running into errors.
+-    normalize_version_for_dev_build(LLVM_VERSION LLVM_VERSION_CLEAN)
++    # find_package() requires a numeric version, but LLVM_VERSION can include a
++    # vendor suffix even when Qt is not built in developer mode.
++    set(LLVM_VERSION_CLEAN "${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}")
+     find_package(Clang ${LLVM_VERSION_CLEAN} EXACT CONFIG)
+ endif()
+ 
