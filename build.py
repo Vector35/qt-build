@@ -40,7 +40,7 @@ BASE_BUILD_OPTS = [
     "-no-static", "-release", "-opensource", "-confirm-license", "-nomake", "examples",
 	"-nomake", "tests", "-no-feature-tuiotouch", "-qt-libpng", "-qt-libjpeg", "-qt-libb2", "-no-glib",
 	"-qt-tiff", "-qt-webp", "-qt-pcre", "-no-feature-zstd", "-no-feature-brotli", "-no-feature-graphicseffect",
-	"-no-feature-style-windowsvista", "-no-feature-style-windows11"
+	"-no-feature-style-windowsvista", "-no-feature-style-windows11", "-no-feature-qdoc"
 ]
 
 
