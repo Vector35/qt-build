@@ -52,6 +52,13 @@ pipeline {
         YUBIKEY_PIN = credentials('yubikey-signing-pin')
         PYTHONUNBUFFERED = "1"
     }
+    parameters {
+        booleanParam(
+            name: "USE_MATCHING_LLVM_TEST_BUILD",
+            defaultValue: false,
+            description: "Use the LLVM test job for this branch instead of the LLVM main pipeline."
+        )
+    }
     stages {
         stage("Checkout") {
             steps {
@@ -83,13 +90,19 @@ pipeline {
                     }
                     stage("Build") {
                         steps {
-                            copyArtifacts(
-                                projectName: "LLVM/llvm-main-pipeline",
-                                selector: lastSuccessful(),
-                                filter: "artifacts/libclang_${os}_*.zip",
-                                target: "artifacts-extern"
-                            )
                             script {
+                                def llvmJob = "LLVM/llvm-main-pipeline"
+                                def useMatchingLlvm = fileExists("llvm-test-branch.txt") &&
+                                    readFile("llvm-test-branch.txt").trim() == env.BRANCH_NAME
+                                if (useMatchingLlvm || params.USE_MATCHING_LLVM_TEST_BUILD) {
+                                    llvmJob = "LLVM/llvm-test-pipeline/${env.JOB_BASE_NAME}"
+                                }
+                                copyArtifacts(
+                                    projectName: llvmJob,
+                                    selector: lastSuccessful(),
+                                    filter: "artifacts/libclang_${os}_*.zip",
+                                    target: "artifacts-extern"
+                                )
                                 withEnv(["MISE_TRUSTED_CONFIG_PATHS=${env.WORKSPACE}"]) {
                                     if (isUnix()) {
                                         sh "mise build -- --universal --no-prompt --no-install --sign"

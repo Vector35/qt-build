@@ -12,6 +12,13 @@ You will also need `msvc` (Windows), `clang` (macOS), or `gcc` (Linux) to compil
 Finally, you will also need our custom copy of `libclang`, which can be build from [this repository](https://github.com/Vector35/llvm-build). If you are a Vector 35 employee, you can get a pre-built copy from our internal build server.
 
 
+## Paired Qt and LLVM Test Builds
+
+If your Qt build needs a specific LLVM test build, commit the file `llvm-test-branch.txt` at the root of this repository on the test branch with the LLVM test branch's name. This file is not read by the stable builds at all, but please remember to remove it before merging so future test builds don't get messed up.
+
+For a one-off manual build, you can also use `USE_MATCHING_LLVM_TEST_BUILD` in Jenkins without using the file above.
+
+
 ## Quick Start
 
 Run the `mise` task, review the printed configuration, and confirm the prompt:
